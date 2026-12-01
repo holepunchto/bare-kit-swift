@@ -61,6 +61,13 @@ Bare Kit runs worklets with V8 by default. To run them with the JavaScriptCore o
 
 Traits apply to the package across the application, so packages that depend on it must agree on the engine. With both traits enabled, the build fails as the two frameworks clash.
 
+With V8, applications on iOS devices must be signed with the [extended virtual addressing](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.kernel.extended-virtual-addressing) entitlement, as V8 reserves more virtual memory than the system allows by default. Without it, the application aborts when the first worklet starts. See <https://github.com/holepunchto/chromium-prebuilds#v8> for details.
+
+```xml
+<key>com.apple.developer.kernel.extended-virtual-addressing</key>
+<true/>
+```
+
 ## License
 
 Apache-2.0
