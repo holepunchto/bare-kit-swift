@@ -8,7 +8,7 @@ func framework(_ name: String, asset: String, checksum: String) -> Target {
   Context.environment["BARE_KIT_LOCAL"] == nil
     ? .binaryTarget(
       name: name,
-      url: "https://github.com/holepunchto/bare-kit-swift/releases/download/v2.5.1/\(asset)",
+      url: "https://github.com/holepunchto/bare-kit-swift/releases/download/v2.6.0/\(asset)",
       checksum: checksum
     )
     : .binaryTarget(name: name, path: "BareKit.xcframework")
@@ -32,12 +32,12 @@ let package = Package(
     framework(
       "BareKitFramework",
       asset: "BareKit.xcframework.zip",
-      checksum: "c29733de3f41fedf95e3b70bc2c09e77f1ebec8540aac10708ab1b872b1d3e6f"
+      checksum: "0cd0758ef183f8967600beac6cc68d9be709da11d6de0141665f48c5f423d7ba"
     ),
     framework(
       "BareKitJavaScriptCoreFramework",
       asset: "BareKit.JavaScriptCore.xcframework.zip",
-      checksum: "e4cb88c0095806bdffe5534096254d3e1e048a5ae874a36428c65554a570c5c4"
+      checksum: "53c0d46a9689c790772b6e641bdb09af31114940097950685380f1688e5c22ae"
     ),
     .target(
       name: "BareKitBridge",
